@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김동미 등장 인트로</title>
+<meta name="claude:search" content="연수 시작 전 프로젝터에 띄우는 강사 입장 인트로 화면. 카운트다운, 색이 바뀌는 '두둥!' 장면, 어두운 무대의 예고 문구를 지나 빛살과 색종이 속에 강사 이름이 크게 등장한다. 클릭하거나 스페이스를 누르면 다시 재생된다. 예능 자막, 등장 효과, 오프닝 타이틀과 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&display=swap" rel="stylesheet">
+<style>
+/* VOICE 예능 프로그램 오프닝처럼 장면이 휙휙 바뀌는 요란한 등장
+   IDEA 카운트다운 → 두둥 → 예고 → 주인공 입장, 쇼 오프닝 시퀀스
+   PICTURE 장면마다 바뀌는 단색 화면, 빛살, 스포트라이트, 쾅 찍히는 글자
+   COLOUR 남보라 무대, 노랑·빨강·하늘색 장면, 흰 글자
+   TYPE Black Han Sans 제목, Do Hyeon 보조, LAYOUT 화면 중앙 한 장면씩 */
+:root{color-scheme:dark;--bg:#120c2b;--y:#ffd23f;--r:#ff3b4f;--b:#2f7bff}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:#fff;font-family:"Do Hyeon",sans-serif;overflow:hidden;cursor:pointer;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;overflow:hidden}
+.sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;visibility:hidden;overflow:hidden}
+.sc.on{visibility:visible}
+.big{font-family:"Black Han Sans";line-height:1;white-space:nowrap}
+/* 장면 전환 효과 */
+.sc.on.wipeL{animation:wipeL .35s cubic-bezier(.7,0,.3,1) both}
+.sc.on.wipeD{animation:wipeD .35s cubic-bezier(.7,0,.3,1) both}
+.sc.on.iris{animation:iris .5s cubic-bezier(.7,0,.3,1) both}
+.sc.on.shk{animation:wipeL .3s both,shake .4s .3s}
+@keyframes wipeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes wipeD{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes iris{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translate(-3vmin,2vmin)}40%{transform:translate(3vmin,-2vmin)}60%{transform:translate(-2vmin,-1vmin)}80%{transform:translate(1vmin,2vmin)}}
+@keyframes pop{0%{opacity:0;transform:scale(3)}70%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(8vh)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+
+<style>
+.s0{background:#000}
+.s0 p{font-size:clamp(22px,5vmin,60px);color:#bbb}
+.s0.on p{animation:up .5s both}
+.cd{background:var(--bg)}
+.cd .big{font-size:clamp(120px,48vmin,600px);color:var(--y);text-shadow:0 .04em 0 #000}
+.cd.on .big{animation:pop .4s both}
+.cd:nth-of-type(3){background:#1d1350}.cd:nth-of-type(4){background:#2a1a70}
+</style>
+<div id="stage">
+  <section class="sc s0"><p>잠시 후, 연수가 시작됩니다</p></section>
+  <section class="sc cd iris"><div class="big">3</div></section>
+  <section class="sc cd iris"><div class="big">2</div></section>
+  <section class="sc cd iris"><div class="big">1</div></section>
+
+<style>
+.s1{background:var(--y);color:var(--bg)}
+.s1 .tag{font-size:clamp(24px,5vmin,64px)}
+.s1 .big{font-size:clamp(70px,20vmin,260px)}
+.s1.on .tag{animation:up .4s .1s both}.s1.on .big{animation:pop .45s .3s both}
+.s1 .strip{position:absolute;left:0;right:0;height:5vh;background:repeating-linear-gradient(45deg,var(--bg) 0 3vh,transparent 3vh 6vh)}
+.s1 .strip.t{top:5vh}.s1 .strip.b{bottom:5vh}
+</style>
+  <section class="sc s1 wipeL"><div class="strip t"></div><div><div class="tag">오늘의 연수</div><div class="big">학생부 연수</div></div><div class="strip b"></div></section>
+
+<style>
+.dd{background:var(--r)}
+.dd .big{font-size:clamp(90px,30vmin,380px);color:#fff;text-shadow:.05em .05em 0 #000;-webkit-text-stroke:.02em #000}
+.dd.on .big{animation:pop .3s both}
+.dd2{background:var(--b)}.dd2 .big{font-size:clamp(100px,36vmin,460px);color:var(--y);transform:rotate(-6deg)}
+.dd .lines{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.18) 0 4deg,transparent 4deg 12deg)}
+.dd.on .lines{animation:spin 6s linear infinite}
+</style>
+  <section class="sc dd shk"><div class="lines"></div><div class="big">두둥!</div></section>
+  <section class="sc dd dd2 shk"><div class="lines"></div><div class="big">두둥!!</div></section>
+
+<style>
+.s3{background:#05030f}
+.s3 .spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.22),transparent 35%)}
+.s3.on .spot{animation:sweep 1.6s ease-in-out both}
+.s3 p{position:relative;font-size:clamp(30px,8vmin,100px)}
+.s3 p span{opacity:0;display:inline-block}
+.s3.on p span{animation:up .25s both}
+@keyframes sweep{0%{transform:translateX(-40%)}50%{transform:translateX(40%)}100%{transform:none}}
+</style>
+  <section class="sc s3 wipeD"><div class="spot"></div><p id="tease"></p></section>
+
+<style>
+.s4{background:radial-gradient(circle,#3a2590,var(--bg) 70%)}
+.s4 .rays{position:absolute;width:260vmax;height:260vmax;left:50%;top:50%;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,210,63,.18) 0 9deg,transparent 9deg 18deg)}
+.s4.on .rays{animation:spin 22s linear infinite}
+.s4 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.s4.on .flash{animation:flash .7s}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.s4 .wrap{position:relative;display:grid;justify-items:center;gap:2vh;margin-top:-14vh}
+.s4 .name{font-size:clamp(80px,26vmin,340px);color:var(--y);text-shadow:0 .05em 0 #b8860b,0 .1em 0 #000,0 0 .4em rgba(255,210,63,.6)}
+.s4 .name small{font-family:"Do Hyeon";font-size:.3em;color:#fff;text-shadow:0 .08em 0 #000;margin-left:.15em}
+.s4.on .name{animation:pop .6s .15s both}
+.s4 .enter{font-size:clamp(40px,11vmin,140px);background:var(--r);padding:.02em .4em .08em;border:.06em solid #fff;box-shadow:.08em .08em 0 #000;opacity:0;transform:rotate(-6deg) scale(3)}
+.s4.on .enter{animation:stamp .35s .9s forwards}
+@keyframes stamp{to{opacity:1;transform:rotate(-6deg) scale(1)}}
+.s4 .focus{position:absolute;left:0;right:0;bottom:6vh;font-size:clamp(26px,6vmin,76px);color:var(--bg);opacity:0}
+.s4 .focus span{background:var(--y);padding:.1em .6em;border-radius:.3em;display:inline-block}
+.s4.on .focus{animation:up .4s 1.7s forwards}
+.s4.on .focus span{animation:blink 1s 2.2s steps(2) infinite}
+@keyframes blink{50%{background:#fff}}
+.conf{position:absolute;top:-5vh;width:1.4vmin;height:2.4vmin;animation:fall linear both}
+@keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(720deg)}}
+</style>
+  <section class="sc s4 iris" id="last">
+    <div class="rays"></div>
+    <div id="conf"></div>
+    <div class="wrap"><div class="big name">김동미<small>선생님</small></div><div class="big enter">등장!</div></div>
+    <div class="big focus"><span>모두 집중!</span></div>
+    <div class="flash"></div>
+  </section>
+</div>
+
+<style>
+.hint{position:fixed;right:16px;bottom:12px;font-size:14px;color:rgba(255,255,255,.45);mix-blend-mode:difference}
+#fs{position:fixed;right:12px;top:12px;font:16px "Do Hyeon",sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;z-index:5}
+#fs:focus-visible{outline:3px solid var(--y)}
+</style>
+<button id="fs" type="button">전체 화면</button>
+<div class="hint">클릭 또는 스페이스: 다시 재생</div>
+
+<script>
+{
+  // 각 장면이 머무는 시간(초)
+  const times = [1.2, .7, .7, .7, 1.6, .8, .9, 2.2, 0];
+  const scenes = [...document.querySelectorAll('.sc')];
+  const tease = document.getElementById('tease');
+  const conf = document.getElementById('conf');
+  const cols = ['#ffd23f','#ff3b4f','#4fd1ff','#7cff6b','#ffffff','#ff8ad8'];
+  let timers = [];
+
+  tease.innerHTML = [...'그 분이 오십니다...'].map((ch, i) =>
+    `<span style="animation-delay:${(i * 0.12).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+
+  let h = '';
+  for (let i = 0; i < 100; i++) {
+    const l = Math.random() * 100, d = 0.4 + Math.random() * 2, t = 2.4 + Math.random() * 2.4;
+    h += `<i class="conf" style="left:${l.toFixed(1)}%;background:${cols[i % 6]};border-radius:${i % 2 ? '50%' : '2px'};animation-delay:${d.toFixed(2)}s;animation-duration:${t.toFixed(2)}s"></i>`;
+  }
+
+  const show = i => {
+    scenes.forEach((s, k) => s.classList.toggle('on', k === i || (k === i - 1)));
+    if (i === scenes.length - 1) conf.innerHTML = h;
+    setTimeout(() => { if (i > 0) scenes[i - 1].classList.remove('on'); }, 550);
+  };
+
+  const play = () => {
+    timers.forEach(clearTimeout); timers = [];
+    conf.innerHTML = '';
+    scenes.forEach(s => s.classList.remove('on'));
+    void document.body.offsetWidth;
+    let t = 0;
+    scenes.forEach((s, i) => { timers.push(setTimeout(() => show(i), t * 1000)); t += times[i]; });
+  };
+
+  play();
+  document.body.addEventListener('click', e => { if (e.target.id !== 'fs') play(); });
+  document.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); play(); } });
+  document.getElementById('fs').addEventListener('click', async e => {
+    e.stopPropagation();
+    try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); }
+    catch (err) { e.target.textContent = '전체 화면 불가 (F11)'; }
+  });
+}
+</script>
+</body>
+</html>
