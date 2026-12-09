@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>김동미 등장 인트로</title>
-<meta name="claude:search" content="연수 시작 전 프로젝터에 띄우는 강사 입장 인트로 화면. 카운트다운, 색이 바뀌는 '두둥!' 장면, 어두운 무대의 예고 문구를 지나 빛살과 색종이 속에 강사 이름이 크게 등장한다. 클릭하거나 스페이스를 누르면 다시 재생된다. 예능 자막, 등장 효과, 오프닝 타이틀과 비슷하다.">
+<meta name="claude:search" content="연수 시작 전 프로젝터에 띄우는 인사와 강사 입장 인트로 화면. 뉴스 속보처럼 한 해의 성과를 치켜세우고, 감사 인사와 간식 장면을 지나, 카운트다운과 '두둥!' 장면 뒤에 강사 이름이 빛살과 색종이 속에 등장한다. 자동으로 넘어가며 화살표 키로 앞뒤 장면을 넘길 수 있다. 예능 자막, 오프닝 타이틀, 감사 영상과 비슷하다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&display=swap" rel="stylesheet">
 <style>
-/* VOICE 예능 프로그램 오프닝처럼 장면이 휙휙 바뀌는 요란한 등장
-   IDEA 카운트다운 → 두둥 → 예고 → 주인공 입장, 쇼 오프닝 시퀀스
-   PICTURE 장면마다 바뀌는 단색 화면, 빛살, 스포트라이트, 쾅 찍히는 글자
-   COLOUR 남보라 무대, 노랑·빨강·하늘색 장면, 흰 글자
+/* VOICE 예능 프로그램처럼 요란하게 치켜세우고, 마지막엔 장난스럽게 놀리기
+   IDEA 뉴스 속보 → 시상식 → 감사 인사 → 쇼 오프닝 등장
+   PICTURE 장면마다 바뀌는 단색 화면, 트로피, 왕관, 빛살, 쾅 찍히는 글자
+   COLOUR 남보라 무대, 노랑·빨강·주황·하늘색 장면, 흰 글자
    TYPE Black Han Sans 제목, Do Hyeon 보조, LAYOUT 화면 중앙 한 장면씩 */
-:root{color-scheme:dark;--bg:#120c2b;--y:#ffd23f;--r:#ff3b4f;--b:#2f7bff}
+:root{color-scheme:dark;--bg:#120c2b;--y:#ffd23f;--r:#ff3b4f;--b:#2f7bff;--o:#ff8a2b}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:#fff;font-family:"Do Hyeon",sans-serif;overflow:hidden;cursor:pointer;user-select:none}
@@ -23,14 +23,26 @@ body{background:var(--bg);color:#fff;font-family:"Do Hyeon",sans-serif;overflow:
 <body>
 <style>
 #stage{position:fixed;inset:0;overflow:hidden}
-.sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;visibility:hidden;overflow:hidden}
+.sc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;visibility:hidden;overflow:hidden;padding:0 4vw}
 .sc.on{visibility:visible}
-.big{font-family:"Black Han Sans";line-height:1;white-space:nowrap}
-/* 장면 전환 효과 */
+.sc>div{position:relative}
+#conf{position:absolute!important;inset:0}
+.big{font-family:"Black Han Sans";line-height:1.05}
+.nw{white-space:nowrap}
+.xl{font-size:clamp(64px,20vmin,260px)}
+.lg{font-size:clamp(44px,12vmin,150px)}
+.md{font-size:clamp(32px,8.5vmin,104px);line-height:1.25}
+.sm{font-size:clamp(22px,5.5vmin,66px)}
+.y{color:var(--y)}.r{color:var(--r)}
 .sc.on.wipeL{animation:wipeL .35s cubic-bezier(.7,0,.3,1) both}
 .sc.on.wipeD{animation:wipeD .35s cubic-bezier(.7,0,.3,1) both}
 .sc.on.iris{animation:iris .5s cubic-bezier(.7,0,.3,1) both}
 .sc.on.shk{animation:wipeL .3s both,shake .4s .3s}
+.sc.on .a{animation:up .5s both}
+.sc.on .p{animation:pop .5s both}
+.sc .a,.sc .p{opacity:0}
+.sc .rays{position:absolute;width:260vmax;height:260vmax;left:50%;top:50%;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.15) 0 8deg,transparent 8deg 16deg)}
+.sc.on .rays{animation:spin 26s linear infinite}
 @keyframes wipeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes wipeD{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes iris{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
@@ -38,131 +50,257 @@ body{background:var(--bg);color:#fff;font-family:"Do Hyeon",sans-serif;overflow:
 @keyframes pop{0%{opacity:0;transform:scale(3)}70%{opacity:1;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
 @keyframes up{from{opacity:0;transform:translateY(8vh)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-8deg) scale(3)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
 </style>
 
-<style>
-.s0{background:#000}
-.s0 p{font-size:clamp(22px,5vmin,60px);color:#bbb}
-.s0.on p{animation:up .5s both}
-.cd{background:var(--bg)}
-.cd .big{font-size:clamp(120px,48vmin,600px);color:var(--y);text-shadow:0 .04em 0 #000}
-.cd.on .big{animation:pop .4s both}
-.cd:nth-of-type(3){background:#1d1350}.cd:nth-of-type(4){background:#2a1a70}
-</style>
 <div id="stage">
-  <section class="sc s0"><p>잠시 후, 연수가 시작됩니다</p></section>
-  <section class="sc cd iris"><div class="big">3</div></section>
-  <section class="sc cd iris"><div class="big">2</div></section>
-  <section class="sc cd iris"><div class="big">1</div></section>
 
+<!-- ① 속보 -->
+<style>
+.news{background:#0b1a3a}
+.news .bar{position:absolute;left:0;right:0;bottom:12vh;display:flex;align-items:stretch;font-family:"Black Han Sans";font-size:clamp(22px,5vmin,60px)}
+.news .bar b{background:var(--r);padding:.25em .7em;font-weight:400}
+.news .bar span{flex:1;background:#fff;color:#0b1a3a;padding:.25em .7em;white-space:nowrap;overflow:hidden}
+.news .bar i{display:inline-block;font-style:normal;padding-left:100%}
+.news.on .bar i{animation:tick 7s linear both}
+@keyframes tick{to{transform:translateX(-100%)}}
+.news .lab{display:inline-block;background:var(--r);padding:.05em .5em;border-radius:.15em}
+.news .zero{font-size:clamp(90px,30vmin,380px);color:var(--y)}
+</style>
+<section class="sc news wipeL" data-t="4">
+  <div><div class="big md lab a">속보</div><div class="sm a" style="animation-delay:.3s;margin-top:2vh">2026학년도 구산고 지필평가</div><div class="big xl a" style="animation-delay:.6s">재시험 <span class="zero">0</span>건</div></div>
+  <div class="bar"><b>LIVE</b><span><i>구산고, 2026학년도 지필평가 재시험 단 한 건도 없어 … 교육계 술렁</i></span></div>
+</section>
+
+<!-- ② 대단하다 -->
+<style>.wow{background:var(--y);color:var(--bg)}</style>
+<section class="sc wow shk" data-t="2.6">
+  <div><div class="md a">이게 얼마나 대단한 일이냐면요...</div></div>
+</section>
+
+<!-- ③ 체크리스트 -->
+<style>
+.chk{background:#1d1350}
+.chk ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,auto);gap:2vmin 4vmin;justify-content:center;margin:4vh 0}
+.chk li{font-size:clamp(28px,7vmin,86px)}
+.chk li::after{content:"✔";color:var(--y);margin-left:.15em}
+.chk.on li{animation:pop .4s both}
+@media (max-aspect-ratio:1/1){.chk ul{grid-template-columns:repeat(2,auto)}}
+</style>
+<section class="sc chk iris" data-t="5">
+  <div>
+    <div class="sm a">1년 내내 치른 모든 지필평가</div>
+    <ul class="big"><li style="animation-delay:.5s">출제</li><li style="animation-delay:.9s">검토</li><li style="animation-delay:1.3s">인쇄</li><li style="animation-delay:1.7s">감독</li><li style="animation-delay:2.1s">채점</li></ul>
+    <div class="big lg y p" style="animation-delay:2.8s">그런데 재시험 0!</div>
+  </div>
+</section>
+
+<!-- ④ 트로피 -->
+<style>
+.trophy{background:radial-gradient(circle,#ff9d3c,#d94f0f 75%)}
+.trophy svg{height:clamp(120px,30vmin,340px);width:auto;display:block;margin:0 auto 2vh}
+</style>
+<section class="sc trophy iris" data-t="5.5">
+  <div class="rays"></div>
+  <div>
+    <svg class="p" viewBox="0 0 160 170" aria-label="트로피"><path d="M40 20 H120 V70 Q120 110 80 115 Q40 110 40 70Z" fill="#ffd23f" stroke="#a86a00" stroke-width="5"/><path d="M40 32 H18 Q14 70 44 78 M120 32 H142 Q146 70 116 78" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/><path d="M60 36 Q58 80 78 100" fill="none" stroke="#fff6c8" stroke-width="7" stroke-linecap="round"/><rect x="70" y="114" width="20" height="22" fill="#e0a800"/><rect x="44" y="136" width="72" height="24" rx="4" fill="#5a2c0a"/><text x="80" y="76" text-anchor="middle" font-family="Black Han Sans,sans-serif" font-size="34" fill="#a86a00">0</text></svg>
+    <div class="md a" style="animation-delay:.5s">평가부와 모든 선생님들의</div>
+    <div class="md a" style="animation-delay:1.1s">꼼꼼한 노고 덕분입니다</div>
+    <div class="big lg y p" style="animation-delay:2s;text-shadow:0 .06em 0 rgba(0,0,0,.35)">정말 대단하십니다!</div>
+  </div>
+</section>
+
+<!-- ⑤ 만두와 음료 -->
+<style>
+.food{background:#fff1d6;color:#3a1f0b}
+.food .row{display:flex;gap:4vmin;justify-content:center;align-items:flex-end;margin-bottom:3vh}
+.food svg{height:clamp(110px,28vmin,340px);width:auto}
+.food .l2{color:#e8501a}
+</style>
+<section class="sc food wipeL" data-t="4.5">
+  <div>
+    <div class="row">
+      <svg class="p" viewBox="0 0 200 140" aria-label="만두"><ellipse cx="100" cy="128" rx="88" ry="10" fill="#e9cfa3"/><path d="M14 112 Q20 30 100 22 Q180 30 186 112 Q100 130 14 112Z" fill="#fffaf0" stroke="#d9b98a" stroke-width="4"/><path d="M40 60 q8 14 4 30 M66 42 q8 16 4 36 M100 34 q6 18 0 40 M134 42 q-8 16 -4 36 M160 60 q-8 14 -4 30" fill="none" stroke="#d9b98a" stroke-width="4" stroke-linecap="round"/><circle cx="76" cy="92" r="5" fill="#3a1f0b"/><circle cx="124" cy="92" r="5" fill="#3a1f0b"/><path d="M90 104 q10 8 20 0" fill="none" stroke="#3a1f0b" stroke-width="4" stroke-linecap="round"/><ellipse cx="62" cy="104" rx="9" ry="5" fill="#ffb3a1"/><ellipse cx="138" cy="104" rx="9" ry="5" fill="#ffb3a1"/></svg>
+      <svg class="p" style="animation-delay:.25s" viewBox="0 0 110 180" aria-label="음료"><path d="M70 4 L58 60" stroke="#ff3b4f" stroke-width="7" stroke-linecap="round"/><path d="M14 48 H96 L86 172 H24Z" fill="#fff" stroke="#d9b98a" stroke-width="4"/><path d="M19 90 H91 L86 172 H24Z" fill="#ff8a2b"/><rect x="10" y="40" width="90" height="12" rx="5" fill="#2f7bff"/><circle cx="40" cy="120" r="5" fill="#ffd9b0"/><circle cx="64" cy="140" r="4" fill="#ffd9b0"/></svg>
+    </div>
+    <div class="md a" style="animation-delay:.6s">그래서 오늘, 기념으로 만두와 음료!</div>
+    <div class="big lg l2 p" style="animation-delay:1.6s">맛있게 드셨죠?</div>
+  </div>
+</section>
+
+<!-- ⑥ 그리고 -->
+<style>.and{background:#05030f}</style>
+<section class="sc and wipeD" data-t="3">
+  <div><div class="md a">그리고 이 모든 걸</div><div class="md a" style="animation-delay:.8s">늘 든든하게 받쳐 주신 분들</div></div>
+</section>
+
+<!-- ⑦ 교장·교감 -->
+<style>
+.boss{background:radial-gradient(circle,#ffe37a,#f0b000 75%);color:#3a1f0b}
+.boss .crowns{display:flex;justify-content:center;gap:6vmin;margin-bottom:1vh}
+.boss svg{height:clamp(60px,14vmin,170px);width:auto}
+.boss .names{display:flex;gap:5vmin;justify-content:center;flex-wrap:wrap}
+.boss .thx{display:inline-block;background:var(--r);color:#fff;padding:.05em .45em .1em;border:.06em solid #fff;box-shadow:.08em .08em 0 #3a1f0b;opacity:0;margin-top:5vh}
+.boss.on .thx{animation:stamp .35s 1.8s both}
+.boss .clap{margin-top:5vh}
+</style>
+<section class="sc boss iris" data-t="6">
+  <div class="rays"></div>
+  <div>
+    <div class="crowns">
+      <svg class="p" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 L14 18 L40 44 L60 8 L80 44 L106 18 L112 70Z" fill="#fff6c8" stroke="#a86a00" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="52" r="7" fill="#ff3b4f"/></svg>
+      <svg class="p" style="animation-delay:.2s" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 L14 18 L40 44 L60 8 L80 44 L106 18 L112 70Z" fill="#fff6c8" stroke="#a86a00" stroke-width="5" stroke-linejoin="round"/><circle cx="60" cy="52" r="7" fill="#2f7bff"/></svg>
+    </div>
+    <div class="names big lg"><span class="a nw" style="animation-delay:.4s">교장 선생님</span><span class="a nw" style="animation-delay:.9s">교감 선생님</span></div>
+    <div class="big lg thx">감사합니다!</div>
+    <div class="sm clap a" style="animation-delay:2.8s">다 같이 큰 박수 부탁드립니다!</div>
+  </div>
+</section>
+
+<!-- ⑧ 모두 고생 -->
+<style>
+.all{background:#0f1f4d}
+.all .hrt{position:absolute;bottom:0;font-size:6vmin;color:var(--r);opacity:0}
+.all.on .hrt{animation:floatUp 3.4s ease-out both}
+@keyframes floatUp{0%{opacity:0;transform:translateY(10vh)}20%{opacity:.9}100%{opacity:0;transform:translateY(-80vh)}}
+</style>
+<section class="sc all wipeL" data-t="4.5">
+  <span class="hrt" style="left:10%;animation-delay:.3s">♥</span><span class="hrt" style="left:84%;animation-delay:.9s">♥</span><span class="hrt" style="left:28%;animation-delay:1.8s">♥</span><span class="hrt" style="left:66%;animation-delay:2.3s">♥</span>
+  <div><div class="sm a">2026학년도 한 해</div><div class="md a" style="animation-delay:.5s">모든 교직원 여러분</div><div class="big lg y a" style="animation-delay:1.2s">정말 고생 많으셨습니다</div></div>
+</section>
+
+<!-- ⑨ 분위기 전환 -->
+<style>.sw{background:#000}</style>
+<section class="sc sw wipeD" data-t="2.4">
+  <div><div class="md a">자, 그럼 분위기 바꿔서...</div></div>
+</section>
+<section class="sc sw" data-t="1.8">
+  <div><div class="md a">이제, 학생부 연수를 시작합니다</div></div>
+</section>
+
+<!-- ⑩ 카운트다운 -->
+<style>
+.cd .big{font-size:clamp(120px,48vmin,600px);color:var(--y);text-shadow:0 .04em 0 #000}
+.cd1{background:var(--bg)}.cd2{background:#1d1350}.cd3{background:#2a1a70}
+</style>
+<section class="sc cd cd1 iris" data-t=".7"><div class="big p">3</div></section>
+<section class="sc cd cd2 iris" data-t=".7"><div class="big p">2</div></section>
+<section class="sc cd cd3 iris" data-t=".7"><div class="big p">1</div></section>
+
+<!-- ⑪ 학생부 연수 -->
 <style>
 .s1{background:var(--y);color:var(--bg)}
-.s1 .tag{font-size:clamp(24px,5vmin,64px)}
-.s1 .big{font-size:clamp(70px,20vmin,260px)}
-.s1.on .tag{animation:up .4s .1s both}.s1.on .big{animation:pop .45s .3s both}
 .s1 .strip{position:absolute;left:0;right:0;height:5vh;background:repeating-linear-gradient(45deg,var(--bg) 0 3vh,transparent 3vh 6vh)}
 .s1 .strip.t{top:5vh}.s1 .strip.b{bottom:5vh}
 </style>
-  <section class="sc s1 wipeL"><div class="strip t"></div><div><div class="tag">오늘의 연수</div><div class="big">학생부 연수</div></div><div class="strip b"></div></section>
+<section class="sc s1 wipeL" data-t="1.6"><span class="strip t"></span><div><div class="sm a">오늘의 연수</div><div class="big xl nw p" style="animation-delay:.25s">학생부 연수</div></div><span class="strip b"></span></section>
 
+<!-- ⑫ 두둥 -->
 <style>
 .dd{background:var(--r)}
 .dd .big{font-size:clamp(90px,30vmin,380px);color:#fff;text-shadow:.05em .05em 0 #000;-webkit-text-stroke:.02em #000}
-.dd.on .big{animation:pop .3s both}
-.dd2{background:var(--b)}.dd2 .big{font-size:clamp(100px,36vmin,460px);color:var(--y);transform:rotate(-6deg)}
-.dd .lines{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.18) 0 4deg,transparent 4deg 12deg)}
-.dd.on .lines{animation:spin 6s linear infinite}
+.dd2{background:var(--b)}.dd2 .big{font-size:clamp(100px,36vmin,460px);color:var(--y)}
 </style>
-  <section class="sc dd shk"><div class="lines"></div><div class="big">두둥!</div></section>
-  <section class="sc dd dd2 shk"><div class="lines"></div><div class="big">두둥!!</div></section>
+<section class="sc dd shk" data-t=".8"><div class="rays"></div><div class="big nw p">두둥!</div></section>
+<section class="sc dd dd2 shk" data-t=".9"><div class="rays"></div><div class="big nw p" style="transform:rotate(-6deg)">두둥!!</div></section>
 
+<!-- ⑬ 놀리기 -->
 <style>
 .s3{background:#05030f}
 .s3 .spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.22),transparent 35%)}
 .s3.on .spot{animation:sweep 1.6s ease-in-out both}
-.s3 p{position:relative;font-size:clamp(30px,8vmin,100px)}
-.s3 p span{opacity:0;display:inline-block}
-.s3.on p span{animation:up .25s both}
 @keyframes sweep{0%{transform:translateX(-40%)}50%{transform:translateX(40%)}100%{transform:none}}
+.s3 .tw span{opacity:0;display:inline-block}
+.s3.on .tw span{animation:up .25s both}
+.tease{background:#2b1a5e}
+.tease .q{color:#bbb}
 </style>
-  <section class="sc s3 wipeD"><div class="spot"></div><p id="tease"></p></section>
+<section class="sc s3 wipeD" data-t="2"><div class="spot"></div><div><p class="md tw" data-text="그 분이 오십니다..."></p></div></section>
+<section class="sc tease wipeL" data-t="3">
+  <div><div class="sm a">학생부 기재요령을 통째로 외우고 다닌다는</div><div class="big lg y p" style="animation-delay:.8s">걸어 다니는 지침서<span class="q">(?)</span></div></div>
+</section>
+<section class="sc tease shk" data-t="2.6" style="background:#3d1a5e">
+  <div><div class="sm a">오늘도 우리 세특 문장을</div><div class="big lg r p" style="animation-delay:.7s">빨간 펜으로 지울 예정인</div></div>
+</section>
+<section class="sc s3 wipeD" data-t="1.6"><div class="spot"></div><div><p class="md tw" data-text="바로 그 분!"></p></div></section>
 
+<!-- ⑭ 등장 -->
 <style>
 .s4{background:radial-gradient(circle,#3a2590,var(--bg) 70%)}
-.s4 .rays{position:absolute;width:260vmax;height:260vmax;left:50%;top:50%;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,210,63,.18) 0 9deg,transparent 9deg 18deg)}
-.s4.on .rays{animation:spin 22s linear infinite}
+.s4 .rays{background:repeating-conic-gradient(rgba(255,210,63,.18) 0 9deg,transparent 9deg 18deg)}
 .s4 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 .s4.on .flash{animation:flash .7s}
 @keyframes flash{0%{opacity:1}100%{opacity:0}}
-.s4 .wrap{position:relative;display:grid;justify-items:center;gap:2vh;margin-top:-14vh}
+.s4 .wrap{display:grid;justify-items:center;gap:2vh;margin-top:-14vh}
 .s4 .name{font-size:clamp(80px,26vmin,340px);color:var(--y);text-shadow:0 .05em 0 #b8860b,0 .1em 0 #000,0 0 .4em rgba(255,210,63,.6)}
 .s4 .name small{font-family:"Do Hyeon";font-size:.3em;color:#fff;text-shadow:0 .08em 0 #000;margin-left:.15em}
-.s4.on .name{animation:pop .6s .15s both}
-.s4 .enter{font-size:clamp(40px,11vmin,140px);background:var(--r);padding:.02em .4em .08em;border:.06em solid #fff;box-shadow:.08em .08em 0 #000;opacity:0;transform:rotate(-6deg) scale(3)}
+.s4 .enter{font-size:clamp(40px,11vmin,140px);background:var(--r);padding:.02em .4em .08em;border:.06em solid #fff;box-shadow:.08em .08em 0 #000;opacity:0}
 .s4.on .enter{animation:stamp .35s .9s forwards}
-@keyframes stamp{to{opacity:1;transform:rotate(-6deg) scale(1)}}
-.s4 .focus{position:absolute;left:0;right:0;bottom:6vh;font-size:clamp(26px,6vmin,76px);color:var(--bg);opacity:0}
+.s4 .foot{position:absolute;left:0;right:0;bottom:5vh;display:grid;justify-items:center;gap:1.2vh}
+.s4 .focus{font-size:clamp(26px,6vmin,76px);color:var(--bg)}
 .s4 .focus span{background:var(--y);padding:.1em .6em;border-radius:.3em;display:inline-block}
-.s4.on .focus{animation:up .4s 1.7s forwards}
-.s4.on .focus span{animation:blink 1s 2.2s steps(2) infinite}
+.s4.on .focus span{animation:blink 1s 2.4s steps(2) infinite}
 @keyframes blink{50%{background:#fff}}
 .conf{position:absolute;top:-5vh;width:1.4vmin;height:2.4vmin;animation:fall linear both}
 @keyframes fall{from{transform:translateY(0) rotate(0)}to{transform:translateY(115vh) rotate(720deg)}}
 </style>
-  <section class="sc s4 iris" id="last">
-    <div class="rays"></div>
-    <div id="conf"></div>
-    <div class="wrap"><div class="big name">김동미<small>선생님</small></div><div class="big enter">등장!</div></div>
-    <div class="big focus"><span>모두 집중!</span></div>
-    <div class="flash"></div>
-  </section>
+<section class="sc s4 iris" data-t="0">
+  <div class="rays"></div>
+  <div id="conf"></div>
+  <div class="wrap"><div class="big nw name p" style="animation-delay:.15s">김동미<small>선생님</small></div><div class="big nw enter" style="transform:rotate(-8deg)">등장!</div></div>
+  <div class="foot"><div class="big focus a" style="animation-delay:1.7s"><span>모두 집중!</span></div><div class="sm a" style="animation-delay:2.4s">박수 소리 작으면 연수 30분 늘어납니다</div></div>
+  <div class="flash"></div>
+</section>
 </div>
 
 <style>
-.hint{position:fixed;right:16px;bottom:12px;font-size:14px;color:rgba(255,255,255,.45);mix-blend-mode:difference}
+.hint{position:fixed;right:16px;bottom:10px;font-size:14px;color:rgba(255,255,255,.45);mix-blend-mode:difference}
 #fs{position:fixed;right:12px;top:12px;font:16px "Do Hyeon",sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;z-index:5}
 #fs:focus-visible{outline:3px solid var(--y)}
 </style>
 <button id="fs" type="button">전체 화면</button>
-<div class="hint">클릭 또는 스페이스: 다시 재생</div>
+<div class="hint">→ 다음 장면 · ← 이전 장면 · 클릭/스페이스 처음부터</div>
 
 <script>
 {
-  // 각 장면이 머무는 시간(초)
-  const times = [1.2, .7, .7, .7, 1.6, .8, .9, 2.2, 0];
+  // 각 장면이 머무는 시간은 <section data-t="초">에서 바꿉니다.
   const scenes = [...document.querySelectorAll('.sc')];
-  const tease = document.getElementById('tease');
   const conf = document.getElementById('conf');
   const cols = ['#ffd23f','#ff3b4f','#4fd1ff','#7cff6b','#ffffff','#ff8ad8'];
-  let timers = [];
+  let timer = null, cur = -1;
 
-  tease.innerHTML = [...'그 분이 오십니다...'].map((ch, i) =>
-    `<span style="animation-delay:${(i * 0.12).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
-
-  let h = '';
+  for (const p of document.querySelectorAll('.tw')) {
+    p.innerHTML = [...p.dataset.text].map((ch, i) =>
+      `<span style="animation-delay:${(i * 0.1).toFixed(2)}s">${ch === ' ' ? '&nbsp;' : ch}</span>`).join('');
+  }
+  let confHtml = '';
   for (let i = 0; i < 100; i++) {
     const l = Math.random() * 100, d = 0.4 + Math.random() * 2, t = 2.4 + Math.random() * 2.4;
-    h += `<i class="conf" style="left:${l.toFixed(1)}%;background:${cols[i % 6]};border-radius:${i % 2 ? '50%' : '2px'};animation-delay:${d.toFixed(2)}s;animation-duration:${t.toFixed(2)}s"></i>`;
+    confHtml += `<i class="conf" style="left:${l.toFixed(1)}%;background:${cols[i % 6]};border-radius:${i % 2 ? '50%' : '2px'};animation-delay:${d.toFixed(2)}s;animation-duration:${t.toFixed(2)}s"></i>`;
   }
 
-  const show = i => {
-    scenes.forEach((s, k) => s.classList.toggle('on', k === i || (k === i - 1)));
-    if (i === scenes.length - 1) conf.innerHTML = h;
-    setTimeout(() => { if (i > 0) scenes[i - 1].classList.remove('on'); }, 550);
-  };
-
-  const play = () => {
-    timers.forEach(clearTimeout); timers = [];
-    conf.innerHTML = '';
-    scenes.forEach(s => s.classList.remove('on'));
+  const go = i => {
+    clearTimeout(timer);
+    if (i < 0 || i >= scenes.length) return;
+    const prev = scenes[cur];
+    scenes.forEach(s => { if (s !== prev) s.classList.remove('on'); });
     void document.body.offsetWidth;
-    let t = 0;
-    scenes.forEach((s, i) => { timers.push(setTimeout(() => show(i), t * 1000)); t += times[i]; });
+    scenes[i].classList.add('on');
+    if (prev && prev !== scenes[i]) setTimeout(() => { if (cur !== scenes.indexOf(prev)) prev.classList.remove('on'); }, 550);
+    cur = i;
+    conf.innerHTML = i === scenes.length - 1 ? confHtml : '';
+    const t = parseFloat(scenes[i].dataset.t) || 0;
+    if (t > 0) timer = setTimeout(() => go(i + 1), t * 1000);
   };
 
-  play();
-  document.body.addEventListener('click', e => { if (e.target.id !== 'fs') play(); });
-  document.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); play(); } });
+  const restart = () => { cur = -1; scenes.forEach(s => s.classList.remove('on')); go(0); };
+  restart();
+  document.body.addEventListener('click', e => { if (e.target.id !== 'fs') restart(); });
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); restart(); }
+    else if (e.code === 'ArrowRight' || e.code === 'PageDown') { e.preventDefault(); go(Math.min(cur + 1, scenes.length - 1)); }
+    else if (e.code === 'ArrowLeft' || e.code === 'PageUp') { e.preventDefault(); go(Math.max(cur - 1, 0)); }
+  });
   document.getElementById('fs').addEventListener('click', async e => {
     e.stopPropagation();
     try { document.fullscreenElement ? await document.exitFullscreen() : await document.documentElement.requestFullscreen(); }
